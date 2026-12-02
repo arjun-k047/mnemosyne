@@ -1,5 +1,5 @@
 """Unit tests for mnemosyne.eval.cited_analysis on synthetic records, manifests and log lines (tmp_path only), plus
-replays of the real cited logs under runs/, which skip when those untracked files are absent."""
+replays of the real cited logs, which skip when those untracked files are absent."""
 
 import contextlib
 import hashlib
@@ -668,7 +668,7 @@ class PooledRenderTests(unittest.TestCase):
 
 HASHES = REPO / "runs" / "cited-hashes-20261115.txt"
 V3_FULL = "runs/cited-v3-k10-seed1-full.jsonl"
-# runs/cited-v3-full-readout.txt, "v3 thinking by answer_type": lines, thought>0, abstained_of_those.
+# The recorded cited-v3 full readout, "v3 thinking by answer_type": lines, thought>0, abstained_of_those.
 READOUT_THINKING = {"date": (8, 4, 0), "datetime": (14, 2, 0), "id_set": (75, 17, 11), "marker": (40, 9, 9),
                     "number": (10, 3, 0), "object": (14, 1, 1), "pair_list": (12, 5, 5), "string": (104, 10, 3),
                     "string_set": (11, 2, 2)}
@@ -678,7 +678,7 @@ OLD_LABEL = {"sentence_shaped": "incorrect-sentence-shaped", "bare_scalar_for_se
 
 
 def real_pass(case, rel):
-    """The pass at rel (read-only) after its sha256 matches runs/cited-hashes-20261115.txt; skips the calling test
+    """The pass at rel (read-only) after its sha256 matches the recorded cited hashes file; skips the calling test
     when the log or the hashes file is absent."""
     log = REPO / rel
     for path in (HASHES, log):

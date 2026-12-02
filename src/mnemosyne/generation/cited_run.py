@@ -56,14 +56,14 @@ FROZEN = ("prompt_id", "instruction_sha256", "question_template_sha256", "schema
           "assumed_output_tokens", "min_input_tokens", "metrics_version")
 # Log line fields that must match this pass, since done_keys leaves seed out and keeps lines of other prompt ids.
 LINE_FIELDS = ("prompt_id", "k", "schema_variant", "seed")
-# The logs behind amendment A14(d)'s prior total: the 15 closed-book logs and the smoke log.
+# The logs behind the recorded prior spend total: the 15 closed-book logs and the smoke log.
 PRIOR_LOGS = tuple(Path("runs") / name for name in (
     "baseline-20261027/cell1.jsonl", "baseline-20261029/cell1.jsonl", "baseline-20261029/cell2.jsonl",
     "pilot-abstain-v1-LOW.jsonl", "pilot-abstain-v1-default.jsonl", "pilot-forced-v1-LOW.jsonl",
     "pilot-smoke-v0-LOW.jsonl", "pilot2-abstain-v1-LOW.jsonl", "pilot2-abstain-v1-default.jsonl",
     "pilot2-forced-v1-LOW.jsonl", "pilot2-forced-v1-default.jsonl", "pilot2-smoke-v0-LOW.jsonl",
     "pilot2-smoke-v0-default.jsonl", "probe-504/probe.jsonl", "probe-closed-book.jsonl", "smoke-gemini.jsonl"))
-# Cumulative estimated spend before the first cited call, as of 14 Nov 2026 (amendment A14(d)).
+# Cumulative estimated spend before the first cited call, as of 14 Nov 2026.
 PRIOR_TOTAL_BASELINE_USD = 5.687920
 # A recomputed prior total further than this below the recorded one means spend is missing from the logs.
 PRIOR_TOLERANCE_USD = 0.0001
@@ -342,7 +342,7 @@ def run(records: list[DevRecord], presented: dict[str, tuple[tuple[str, ...], tu
 
 
 def main(argv: list[str] | None = None) -> int:
-    # Amendment A8: model, location and max_output_tokens are Config's own; thinking and temperature are not.
+    # Model, location and max_output_tokens are Config's own; thinking and temperature are not.
     d = Config(thinking_level="LOW", temperature=1.0)
     p = argparse.ArgumentParser(description="Cited Gemini pass over the dev rankings at one k and one model seed.",
                                 epilog="exit status: 0 every key done and no stop; 1 the run stopped or could not "

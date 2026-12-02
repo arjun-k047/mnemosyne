@@ -1,7 +1,7 @@
-"""Fuse logged retrieval rankings of the dev golden rows offline and write a run log and summary under runs/.
+"""Fuse logged retrieval rankings of the dev golden rows offline and write a run log and summary to the local run-log directory.
 
 Run from the repo root; no database is used:
-.venv/bin/python scripts/run_fusion.py --variant <name> --exact-id-log runs/retrieval-exact-id-<utc>.jsonl
+.venv/bin/python scripts/run_fusion.py --variant <name> --exact-id-log <exact-id run log>.jsonl
 
 A run log stores each row's key and ranked doc_ids but not its query, so each logged list is matched to its
 allowlisted row by position, after checking that the log's row keys equal the rows' keys in order.

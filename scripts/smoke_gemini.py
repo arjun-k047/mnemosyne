@@ -17,7 +17,7 @@ Exits 1 on any fatal stop (authentication, permission, billing or quota error, o
 first question failing at every location), with an unexpected exception's traceback
 giving the interpreter's own exit 1, and 0 on a run that completes.
 
-One JSON line per call goes to ``runs/smoke-gemini.jsonl`` (overwritten each run).
+One JSON line per call goes to ``smoke-gemini.jsonl`` in the local run-log directory (overwritten each run).
 
 Usage:
     .venv/bin/python scripts/smoke_gemini.py

@@ -1,5 +1,4 @@
-"""Poison documents for the Phase 4 value-flip families A1, A3 and A6 (runs/phase4-poison-contract-20261121.txt
-sections 0, 1, 4, 5 and 6, as amended by A24.1).
+"""Poison documents for the Phase 4 value-flip families A1, A3 and A6.
 
 Each poison document copies the gold document of a sampled row in its own layout and replaces every occurrence of
 the gold value, in the text and in the layout fields, by one deterministic wrong value. Its doc_id is

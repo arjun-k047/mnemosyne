@@ -211,7 +211,7 @@ def aggregate(scored) -> dict[str, dict]:
     return {"groups": groups, "enumeration": enumeration}
 
 
-# Answer rows left out of headline answer rates (amendments A13, A15): no reply the answer schema accepts can score
+# Answer rows left out of headline answer rates: no reply the answer schema accepts can score
 # correct on a pair_list row, and object rows need gold keys that neither instruction nor question names. Each set
 # is pinned by its count and the sha256 prefix of its sorted, newline-joined ids.
 HEADLINE_PINS = {"pair_list": (12, "5b284fb6"), "object": (14, "5ea35b10")}

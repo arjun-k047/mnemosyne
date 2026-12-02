@@ -6,9 +6,9 @@ printed or written on input that cannot be trusted, an invalid run id, an output
 their repo paths).
 
 Usage:
-    .venv/bin/python scripts/analyze_cited.py runs/cited-v3-k10-seed1-full.jsonl \\
-        --closed-book runs/baseline-20261029/cell1.jsonl runs/baseline-20261029/cell1.manifest-1.json \\
-        --run-id ID [--out-dir runs] [--require-reportable]
+    .venv/bin/python scripts/analyze_cited.py cited-v3-k10-seed1-full.jsonl \\
+        --closed-book cell1.jsonl cell1.manifest-1.json \\
+        --run-id ID [--out-dir DIR] [--require-reportable]
 """
 
 import sys

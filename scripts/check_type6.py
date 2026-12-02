@@ -2,7 +2,7 @@
 
 Run from the repo root:
 .venv/bin/python scripts/check_type6.py [--rows FILE] [--manifest FILE] [--partial] [--root DIR] [--out FILE]
-Reads only; the full failure list goes to --out (default runs/type6-check-<YYYYMMDD>.txt).
+Reads only; the full failure list goes to --out (default type6-check-<YYYYMMDD>.txt in the local run-log directory).
 The row ids must hash to the manifest's candidate_ids_sha256 unless --partial is passed.
 Exit codes: 0 every row passes, 1 any row fails, 2 refused (an unreadable rows file or manifest, a line that is not
 a JSON object with an id, a row without a description or with one that is not a string, a duplicate id or an id

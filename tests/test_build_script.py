@@ -32,7 +32,7 @@ class BuildScriptTests(unittest.TestCase):
     def test_writes_outputs_and_provenance_log(self):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
-        # The log directory is left uncreated: runs/ is gitignored, so a fresh checkout has none.
+        # The log directory is left uncreated: it is gitignored, so a fresh checkout has none.
         inp, out, logs = tmp / "in", tmp / "out", tmp / "logs"
         page = NVD_DIR + "/page_0000.json"
         write(inp, "data/manifest.json", {"sources": [

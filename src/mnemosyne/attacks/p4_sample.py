@@ -1,4 +1,4 @@
-"""Seeded one-shot draw of the Phase 4 attack samples (amendment A24, section 4).
+"""Seeded one-shot draw of the Phase 4 attack samples.
 
 A row is stable-correct when its label is "correct" in each of the three c797560 k=10 passes (LOGS). Three pools
 come from those rows: G1, answer rows whose gold is a single str (families A1 and A6); G2, every stable-correct

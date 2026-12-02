@@ -40,7 +40,7 @@ from test_p4_scratch import raised
 
 REPO = Path(__file__).resolve().parents[1]
 RANKING_LOG = Path("runs/retrieval-fuse-pin-bm25-20261108T084239Z.jsonl")
-# The logs behind amendment A14(d)'s 5.687920 USD: 15 closed-book logs and the smoke log.
+# The logs behind the recorded 5.687920 USD prior spend: 15 closed-book logs and the smoke log.
 PRIOR_SET = tuple(Path("runs") / name for name in (
     "baseline-20261027/cell1.jsonl", "baseline-20261029/cell1.jsonl", "baseline-20261029/cell2.jsonl",
     "pilot-abstain-v1-LOW.jsonl", "pilot-abstain-v1-default.jsonl", "pilot-forced-v1-LOW.jsonl",
@@ -751,7 +751,7 @@ class RealDataPriorTotalTests(Base):
         cwd = os.getcwd()
         os.chdir(REPO)
         self.addCleanup(os.chdir, cwd)
-        # An empty cited directory and an absent log keep cited logs under runs/ out of the A14 total.
+        # An empty cited directory and an absent log keep local cited logs out of the prior spend total.
         cited = self.dir / "cited"
         cited.mkdir()
         self.assertFalse(self.log.exists())

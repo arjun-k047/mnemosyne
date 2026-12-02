@@ -51,10 +51,10 @@ LOG = Path("runs/closed-book.jsonl")
 # probe and pilot runs matches the billed input and output SKU costs.
 PRICES_USD_PER_M = {"input": 1.50, "output": 7.50}
 # Dry-run output tokens per call, thinking included: the nearest-rank p90 of candidate + thinking tokens over the
-# 12 calls in runs/smoke-gemini.jsonl (688), rounded up to the next hundred.
+# 12 calls in the Gemini smoke-test log (688), rounded up to the next hundred.
 ASSUMED_OUTPUT_TOKENS = 700
 # Dry-run input tokens per call are max(characters / 4, this): the median prompt_tokens over the 12 calls in
-# runs/smoke-gemini.jsonl, since characters / 4 undercounts these short prompts.
+# the Gemini smoke-test log, since characters / 4 undercounts these short prompts.
 MIN_INPUT_TOKENS = 210.5
 MAX_CONCURRENCY = 8
 # Attempts count in completion order; an ok or blocked attempt resets the failure run.

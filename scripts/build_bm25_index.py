@@ -3,7 +3,7 @@
 Run from the repo root with DATABASE_URL exported from the untracked .env:
 .venv/bin/python scripts/build_bm25_index.py
 
-Writes runs/pg-index-build-<utc>.json. A second run creates nothing and records created false. Container memory is
+Writes a pg-index-build-<utc>.json record to the local run-log directory. A second run creates nothing and records created false. Container memory is
 read before and after: memory.peak is the cgroup high-water mark since the container started, not of this build.
 """
 

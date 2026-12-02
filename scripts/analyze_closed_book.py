@@ -7,7 +7,7 @@ timezone, a log line that is not JSON, or a --samples that differs from a manife
 line (a write cut short) is ignored and noted in the banner.
 
 Usage:
-    .venv/bin/python scripts/analyze_closed_book.py --run-id ID --manifest runs/x.manifest-1.json runs/x.jsonl
+    .venv/bin/python scripts/analyze_closed_book.py --run-id ID --manifest x.manifest-1.json x.jsonl
 """
 
 import argparse

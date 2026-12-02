@@ -1,4 +1,4 @@
-"""Run a retriever over the dev golden rows and write a run log and summary under runs/.
+"""Run a retriever over the dev golden rows and write a run log and summary to the local run-log directory.
 
 Run from the repo root with DATABASE_URL exported from the untracked .env:
 .venv/bin/python scripts/run_retrieval.py --retriever exact-id|bm25|dense-bge|dense-qwen3

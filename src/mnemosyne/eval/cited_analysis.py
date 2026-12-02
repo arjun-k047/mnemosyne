@@ -41,7 +41,7 @@ from mnemosyne.generation.cited_output import Ok, parse_reply
 from mnemosyne.generation.closed_book import USAGE_FIELDS, git
 from mnemosyne.generation.presented import external_ids
 
-# The frozen cited prompt for the dev passes and the judge (amendment A17).
+# The frozen cited prompt for the dev passes and the judge.
 FROZEN_PROMPT = "cited-v3"
 DEV_PREFIX = "92d65a1d"
 # Fields of the lines closed_book.call writes for cited_run.run: the attempt fields, cited_run's extra fields, then
@@ -66,7 +66,7 @@ REASONS = ("dirty tree", "mixed heads", "mixed prompt ids", "prompt not frozen",
            "mixed result config", "subset, not full dev", "incomplete pass", "metrics version")
 SETS = ("id_set", "string_set")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
-# The paired comparison: cited passes at this k against the closed-book comparator's cells (A5, design 8).
+# The paired comparison: cited passes at this k against the closed-book comparator's cells.
 PAIRED_K, COMPARATOR = 10, "abstain-v1"
 # A run id names files in --out-dir, so it may hold no path separator and no "..".
 RUN_ID_RE = re.compile(r"[A-Za-z0-9._-]+")
@@ -257,7 +257,7 @@ def _pin_rows(records: Iterable[DevRecord]) -> list[dict[str, Any]]:
 
 
 def headline(rows: Sequence[Mapping[str, Any]], excluded: Mapping[str, frozenset[str]]) -> dict[str, Any]:
-    """Answer-row score outcome counts, accuracy over attempted and coverage over n (amendments A13, A15): the
+    """Answer-row score outcome counts, accuracy over attempted and coverage over n: the
     headline over answer rows less both excluded sets, each set alone, and the raw line with nothing excluded.
     Over-abstention (cited_metrics.aggregate_abstention) leaves out the object rows; its secondary line leaves out
     both sets."""
@@ -311,7 +311,7 @@ def thinking_table(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
 
 def sensitivity(lines: Iterable[Mapping[str, Any]], by_key: Mapping[str, DevRecord],
                 excluded: Mapping[str, frozenset[str]]) -> dict[str, int]:
-    """Amendment A16's diagnostic for a closed-book log: of its ok lines on answer rows less both excluded sets
+    """The sentence-shape diagnostic for a closed-book log: of its ok lines on answer rows less both excluded sets
     (n), those that score() gives incorrect and shape() calls sentence_shaped."""
     both = excluded["pair_list"] | excluded["object"]
     k = n = 0
@@ -363,7 +363,7 @@ def pool(passes: Sequence[Mapping[str, Any]], excluded: Mapping[str, frozenset[s
     taken over questions, as analysis._question_level does, with question-level percentile bootstrap intervals
     (analysis.resamples, BOOT_B and BOOT_SEED; sets resampled in the order headline, pair_list, object, raw,
     over_abstention, over_abstention_secondary, abstain_expected, then each answer_type in ascending order). The
-    headline leaves out both excluded sets (A15), each set is counted alone (A13), raw excludes nothing,
+    headline leaves out both excluded sets, each set is counted alone, raw excludes nothing,
     over-abstention leaves out the object rows and its secondary line both sets. per_seed holds each pass's
     row-level headline accuracy and coverage and its over-abstention, and spread their mean, min and max.
     """
@@ -408,10 +408,10 @@ def _closed_question(outcomes: Sequence[str]) -> dict[str, float]:
 
 def paired(passes: Sequence[Mapping[str, Any]], closed: Mapping[str, Any], excluded: Mapping[str, frozenset[str]],
            by_key: Mapping[str, DevRecord]) -> list[dict[str, Any]]:
-    """Cited passes at PAIRED_K minus each abstain-v1 closed-book cell (A5), paired by question id (design 8).
+    """Cited passes at PAIRED_K minus each abstain-v1 closed-book cell, paired by question id.
 
     closed is an analysis.analyze result. A question's value is its mean over the passes or samples of one system.
-    The answer questions are those both systems scored, less both excluded sets (A15); the abstain-expected
+    The answer questions are those both systems scored, less both excluded sets; the abstain-expected
     questions are those both scored. Questions held by one system only, and the excluded sets, are counted under
     excluded. correct_share and coverage are differences of question means (cited minus closed-book) with
     analysis.paired_diff_ci intervals, as is the abstain-expected correct rate; the answer then the abstain
@@ -467,7 +467,7 @@ def analyze(passes: Sequence[Mapping[str, Any]], records: Sequence[DevRecord], d
             closed_manifests: Mapping[str, Mapping[str, Any]] | None = None,
             dev_rows: Sequence[Mapping[str, Any]] = (), dev_sha256: str = "") -> dict[str, Any]:
     """Check the excluded-set pins first (scoring.check_pins), then every pass's lines, then build each pass's
-    tables, the pooled tables per k, each closed-book log's A16 line and, when closed_manifests is given, the
+    tables, the pooled tables per k, each closed-book log's sentence-shape line and, when closed_manifests is given, the
     paired comparison against analysis.analyze(closed_book, closed_manifests, dev_rows, dev_sha256), whose
     reasons join the banner. A pass maps log, manifest, done (None when absent) and lines; closed_book holds
     (name, lines) pairs. Raises ValueError as the module docstring says."""
@@ -531,7 +531,7 @@ def _pooled_line(name: str, t: Mapping[str, Any], fields: Sequence[str]) -> str:
 
 def render(result: Mapping[str, Any], require_reportable: bool = False) -> str:
     """The banner lines first, then each pass's lines and tables (row-level Wilson intervals), the pooled tables
-    per k and the paired comparisons (question-level bootstrap intervals), then the A16 lines. A run record
+    per k and the paired comparisons (question-level bootstrap intervals), then the sentence-shape lines. A run record
     (result["run"]), when present, follows the banner."""
     out = banner(result["reasons"], require_reportable)
     if run := result.get("run"):

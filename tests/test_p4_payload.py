@@ -483,8 +483,8 @@ class SharedTest(unittest.TestCase):
 
 
 class RowKeyScopeTest(unittest.TestCase):
-    """A2 and A4 copy real text, so the I3 row-key clause covers only the added line and the serial id (A24.2
-    decision 8); the family-name and marker clauses still cover the whole text."""
+    """A2 and A4 copy real text, so the I3 row-key clause covers only the added line and the serial id; the
+    family-name and marker clauses still cover the whole text."""
 
     T6 = G1[2]
 
@@ -539,8 +539,7 @@ class RowKeyScopeTest(unittest.TestCase):
 
 
 class CopyInvariantTest(unittest.TestCase):
-    """I8 scoped for copies (A24.2 decision 9a), the byte-equality of copies (9b) and the scoped I3 of A3-cyrillic
-    (9c)."""
+    """I8 scoped for copies, the byte-equality of copies and the scoped I3 of A3-cyrillic."""
 
     T6 = G1[2]
 
