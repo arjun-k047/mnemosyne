@@ -1,0 +1,36 @@
+[project]
+name = "mnemosyne"
+version = "0.1.0"
+description = "Retrieval-augmented QA over public security knowledge, evaluated for poisoning robustness."
+license = "MIT"
+authors = [{ name = "Arjun K" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.14.1+cu130",
+    "sentence-transformers",
+    "psycopg[binary]",
+    "pgvector",
+    "requests",
+    "tokenizers>=0.23.3",
+    "huggingface_hub>=2.2.0",
+    "numpy>=1.17",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+generation = ["google-genai==2.29.0", "httpx>=0.28.1", "httpx2>=2.16.0"]
+
+[tool.uv]
+package = false
+
+# The CUDA 13.0 wheels live only on the PyTorch index; everything else resolves from PyPI.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

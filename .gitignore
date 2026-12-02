@@ -1,0 +1,15 @@
+AGENTS.md
+CLAUDE.md
+.claude/
+reviews/
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+data/raw/
+data/index/
+runs/
+review.diff
+data/embeddings/
+data/golden/test.jsonl

@@ -1,0 +1,455 @@
+{
+  "sources": [
+    {
+      "name": "mitre-attack-enterprise",
+      "version": "20.0",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/20664a889568dce884a1dac0ec7b12ae3a199f51/enterprise-attack/enterprise-attack-20.0.json",
+      "repo": "mitre-attack/attack-stix-data",
+      "commit": "20664a889568dce884a1dac0ec7b12ae3a199f51",
+      "path": "data/raw/attack/enterprise-attack-20.0.json",
+      "git_blob_sha1": "b39ce73c609d0f028841546e042ec16ffd7fe63f",
+      "sha256": "81113ba98afa2928f3dcff62022539f7ce30c315c32e14422f11ff95ce534352",
+      "size": 55271014,
+      "fetched_at": "2026-10-23T10:02:25Z",
+      "record_counts": {
+        "stix_objects": 26690
+      },
+      "licence_file": {
+        "path": "data/raw/attack/LICENSE.txt",
+        "git_blob_sha1": "7d8dc97542672cc9ec78de1b643b5b39ca7e2fba",
+        "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+        "size": 1354
+      }
+    },
+    {
+      "name": "cisa-kev",
+      "version": "2026.07.29",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/564b8c59f9039926e2d9548ba5b334db45cb6b50/known_exploited_vulnerabilities.json",
+      "repo": "cisagov/kev-data",
+      "commit": "564b8c59f9039926e2d9548ba5b334db45cb6b50",
+      "path": "data/raw/kev/known_exploited_vulnerabilities.json",
+      "git_blob_sha1": "c69072a0a97b971505a34fe61f3d4936535dc39b",
+      "sha256": "15b44d7c9c57f3d27128999e09f0fc991659a0b64713b5e1af599565447a2409",
+      "size": 1567768,
+      "fetched_at": "2026-10-23T10:02:37Z",
+      "record_counts": {
+        "vulnerabilities": 1656,
+        "unique_cve_ids": 1656
+      },
+      "licence_file": {
+        "path": "data/raw/kev/LICENSE",
+        "url": "https://raw.githubusercontent.com/cisagov/kev-data/564b8c59f9039926e2d9548ba5b334db45cb6b50/LICENSE",
+        "git_blob_sha1": "bd3f969029f08512e9a67348be9d744b2eb81a7a",
+        "sha256": "8dfcf2d0cba33bede386eb470daf2ac08caf6540fc2516baab10dd546f90938a",
+        "size": 7469,
+        "fetched_at": "2026-10-23T10:45:15Z",
+        "licence": "CC0-1.0"
+      }
+    },
+    {
+      "name": "cisa-kev-live",
+      "version": "2026.10.21",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "path": "data/raw/kev-live/known_exploited_vulnerabilities.json",
+      "headers_path": "data/raw/kev-live/known_exploited_vulnerabilities.headers.txt",
+      "sha256": "ef8fffede5c472001da046c7751beb2a3242458896d0ce08da52b30968b8b56b",
+      "size": 1803428,
+      "content_encoding_on_wire": "gzip",
+      "wire_bytes": 198118,
+      "last_modified": "Wed, 21 Oct 2026 14:04:39 GMT",
+      "etag": "\"1b84a4-65e5a3a633a28\"",
+      "fetched_at": "2026-10-23T10:44:48Z",
+      "record_counts": {
+        "vulnerabilities": 1754,
+        "unique_cve_ids": 1754
+      },
+      "note": "Supersedes an earlier copy extracted from a saved tool output (lines 15-27852), which parsed to an identical document but carried one extra trailing newline (1803429 bytes); that copy is not a source of record."
+    },
+    {
+      "name": "nvd-cve-kev-linked",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev",
+      "fetch_script": "scripts/fetch_nvd_kev.py",
+      "fetch_script_sha256_at_fetch": "9631d62fd94818e246a2fe6e31e2477f60673a5e04df057a87f57b7671ddb738",
+      "fetch_script_sha256_at_commit": "625df3ebe27faeaff2966df715420a46da2a1d4d013c3f241313410fe39a15c8",
+      "fetch_script_note": "Request-log lines 7 to 46 (2026-10-23 10:44:23 to 10:59:57 UTC), which hold all 36 saved pages, followed a script written at 10:43:26 UTC whose text hashes to fetch_script_sha256_at_fetch, with no later write to it in the session transcripts before 2026-10-24; lines 1 to 6 are failed attempts by earlier versions. The committed script differs: it closes the request log on every exit, writes each response's log line before parsing a page, also counts SSL errors and malformed HTTP responses as failed transfers, honours Retry-After only as ASCII digits or an HTTP date (anything else keeps the 7 s spacing), and ends the run on a Retry-After over 300 s.",
+      "path": "data/raw/nvd/",
+      "request_log": "data/raw/nvd/requests.jsonl",
+      "status": "fetched",
+      "fetched_from": "2026-10-23T10:46:22+00:00",
+      "fetched_to": "2026-10-23T10:59:57+00:00",
+      "results_per_page": 50,
+      "total_results": 1754,
+      "record_counts": {
+        "cves": 1754,
+        "unique_cve_ids": 1754,
+        "in_kev_snapshot_2026_07_29": 1656,
+        "not_in_kev_snapshot": 98
+      },
+      "wire_bytes": 2516777,
+      "body_bytes": 19018647,
+      "note": "Page bodies are stored gzip-decoded. requests.jsonl also holds failed attempts, including six from earlier runs with an older log format.",
+      "pages": [
+        {
+          "file": "page_0000.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=0",
+          "fetched_at": "2026-10-23T10:46:22+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 55371,
+          "body_bytes": 454063,
+          "sha256": "6f0377125a13fd95eea9bf5b4f6c00d6e58825b639e3781f96f947e302f5d8cb"
+        },
+        {
+          "file": "page_0001.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=50",
+          "fetched_at": "2026-10-23T10:46:38+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 65015,
+          "body_bytes": 481442,
+          "sha256": "526665631fdfdd2a644b9b347d64e2fc73d30fc92849ded8bfd621372737834d"
+        },
+        {
+          "file": "page_0002.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=100",
+          "fetched_at": "2026-10-23T10:46:52+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 99075,
+          "body_bytes": 729092,
+          "sha256": "7df672fe28a4487fdeaa34991b9786043241b53ed8921fff171bc11bfc92a0c6"
+        },
+        {
+          "file": "page_0003.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=150",
+          "fetched_at": "2026-10-23T10:47:16+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 60696,
+          "body_bytes": 463883,
+          "sha256": "ce567e43aa86d37142524419ff48f8154b91351f54f4dab6d8b34163a6581f81"
+        },
+        {
+          "file": "page_0004.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=200",
+          "fetched_at": "2026-10-23T10:47:27+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 56165,
+          "body_bytes": 490982,
+          "sha256": "5fdc0beaed24cf017a2d3be8718ea54ad7b5ab410d4ea0ad3a0cdc6cc14ddc3c"
+        },
+        {
+          "file": "page_0005.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=250",
+          "fetched_at": "2026-10-23T10:47:34+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 66548,
+          "body_bytes": 520615,
+          "sha256": "4ba27f02f29e48064f85c235aa18059055ef270ca65250042b6b36ffbbc68f55"
+        },
+        {
+          "file": "page_0006.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=300",
+          "fetched_at": "2026-10-23T10:47:48+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 127976,
+          "body_bytes": 889798,
+          "sha256": "b5a6f8e52754399da7a562b7a166997a8d01086471ef2ca3b628627dc80addeb"
+        },
+        {
+          "file": "page_0007.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=350",
+          "fetched_at": "2026-10-23T10:48:48+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 91053,
+          "body_bytes": 590078,
+          "sha256": "5c59e6b9b61d2f61d9d88abd637dda72358e862d5e0ece807c4efe292dc5e94d"
+        },
+        {
+          "file": "page_0008.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=400",
+          "fetched_at": "2026-10-23T10:49:12+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 43919,
+          "body_bytes": 361828,
+          "sha256": "131001e0a4ba61bda6955d251dc6ccbaa37ca50ebcbf02b30dde8ed35de36cd2"
+        },
+        {
+          "file": "page_0009.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=450",
+          "fetched_at": "2026-10-23T10:51:21+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 58211,
+          "body_bytes": 420776,
+          "sha256": "bac60595a3180495e29049b6e9a2cde4ce93f5a339c1738d4d8e1cd05362ea13"
+        },
+        {
+          "file": "page_0010.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=500",
+          "fetched_at": "2026-10-23T10:51:28+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 61291,
+          "body_bytes": 457977,
+          "sha256": "745a60fc5d63181846e7aa7ac2c8a5fd8f10ba6f2fd983297646e898abe92128"
+        },
+        {
+          "file": "page_0011.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=550",
+          "fetched_at": "2026-10-23T10:51:36+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 53604,
+          "body_bytes": 401983,
+          "sha256": "0da0b28d0ee0f647d51e6b94718fbf643372cd5c50646a07ceb22cea48166cb9"
+        },
+        {
+          "file": "page_0012.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=600",
+          "fetched_at": "2026-10-23T10:51:54+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 71007,
+          "body_bytes": 482420,
+          "sha256": "1cf5bd87931244e0dc23bc58a75668b5e57975de290203b32c94fdb09a174442"
+        },
+        {
+          "file": "page_0013.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=650",
+          "fetched_at": "2026-10-23T10:52:46+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 55608,
+          "body_bytes": 394118,
+          "sha256": "e44eadf7d2af81677feaaa1a46bd29a527522f1e7a7af113e40182886f2585b7"
+        },
+        {
+          "file": "page_0014.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=700",
+          "fetched_at": "2026-10-23T10:53:10+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 41268,
+          "body_bytes": 392130,
+          "sha256": "3e3183d6129021e59c95810d8c06ee5b164d83ec097b9d2e35a66c93c6395b75"
+        },
+        {
+          "file": "page_0015.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=750",
+          "fetched_at": "2026-10-23T10:53:17+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 134843,
+          "body_bytes": 939873,
+          "sha256": "9b7d95d9e11ec4071d5bcf48460814e39571322896e5487561c977db09edbe32"
+        },
+        {
+          "file": "page_0016.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=800",
+          "fetched_at": "2026-10-23T10:53:57+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 39009,
+          "body_bytes": 352538,
+          "sha256": "f9841c746d40037d84e90f662308621bd7f2e5ab50a81a9df454bdb92f5ce4b5"
+        },
+        {
+          "file": "page_0017.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=850",
+          "fetched_at": "2026-10-23T10:54:05+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 87469,
+          "body_bytes": 620116,
+          "sha256": "ac51d173c399e89dc6b4a91bd727fa2dfd2317ad8f2aa2b82d285f2e34fe5c36"
+        },
+        {
+          "file": "page_0018.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=900",
+          "fetched_at": "2026-10-23T10:54:28+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 56360,
+          "body_bytes": 392669,
+          "sha256": "ee27ab47cbd9a4c6cecc7d24bfe073992319d1f3be956c3f3444b4b7a873cc4d"
+        },
+        {
+          "file": "page_0019.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=950",
+          "fetched_at": "2026-10-23T10:54:50+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 67263,
+          "body_bytes": 464537,
+          "sha256": "f584b92f7e677ba2ac6e8b5647a0871cc60bfd7cffb640f6b9c4b2d5e7762f62"
+        },
+        {
+          "file": "page_0020.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1000",
+          "fetched_at": "2026-10-23T10:55:09+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 53949,
+          "body_bytes": 381003,
+          "sha256": "87b212587101df904ce3a7e986ffb5886004c977e87caf15996dd0bc430bcbe4"
+        },
+        {
+          "file": "page_0021.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1050",
+          "fetched_at": "2026-10-23T10:55:22+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 44468,
+          "body_bytes": 331408,
+          "sha256": "817e49972a88e4733d7b4f1d6fd6ba0f0c42250d6f689746ef15bea50734bcd3"
+        },
+        {
+          "file": "page_0022.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1100",
+          "fetched_at": "2026-10-23T10:55:29+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 54769,
+          "body_bytes": 437805,
+          "sha256": "fae5679ad717f4966a64d49a6a5f97cdad17908b892bb48bedde68cac9d17010"
+        },
+        {
+          "file": "page_0023.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1150",
+          "fetched_at": "2026-10-23T10:55:46+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 182347,
+          "body_bytes": 1298400,
+          "sha256": "70752fa0ff63b6b93d36ca519d543fe287e3ab169dcd539373e95bc3cd191e90"
+        },
+        {
+          "file": "page_0024.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1200",
+          "fetched_at": "2026-10-23T10:56:31+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 79752,
+          "body_bytes": 555712,
+          "sha256": "7a3fa2929b6b1ccbdd0bec58b1633f1bd4b7c72abeef872b74c0a7968f8cc75c"
+        },
+        {
+          "file": "page_0025.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1250",
+          "fetched_at": "2026-10-23T10:56:38+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 74293,
+          "body_bytes": 542682,
+          "sha256": "08fa3f32500149273d7ce3379c0f04967fbd04a0689660d053e70819d070184f"
+        },
+        {
+          "file": "page_0026.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1300",
+          "fetched_at": "2026-10-23T10:56:45+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 77331,
+          "body_bytes": 1445134,
+          "sha256": "e3b278dcc46be7d7bf294a1fed8bee2357223d78dcfe099dedbb4256786d824a"
+        },
+        {
+          "file": "page_0027.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1350",
+          "fetched_at": "2026-10-23T10:58:03+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 56421,
+          "body_bytes": 384062,
+          "sha256": "0efaf14202b51a16e5568bdfe063ac2060b958933561e4e1b03329d51d6d72cd"
+        },
+        {
+          "file": "page_0028.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1400",
+          "fetched_at": "2026-10-23T10:58:10+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 51325,
+          "body_bytes": 358417,
+          "sha256": "efcd4b5920b030a6e44f57721bd07f3f278a7c25fca6938e6cfec7dffe4f970e"
+        },
+        {
+          "file": "page_0029.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1450",
+          "fetched_at": "2026-10-23T10:58:17+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 62737,
+          "body_bytes": 400535,
+          "sha256": "d55c7b7eeb2ac8f5c49e07feacab3c4110832fa348184deafe3f536faed34381"
+        },
+        {
+          "file": "page_0030.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1500",
+          "fetched_at": "2026-10-23T10:59:07+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 92807,
+          "body_bytes": 574357,
+          "sha256": "94e25fc34d5ced9b4e69db901126e8d7886a20fddb3aecffa7aa97f399bd8915"
+        },
+        {
+          "file": "page_0031.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1550",
+          "fetched_at": "2026-10-23T10:59:14+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 66015,
+          "body_bytes": 487822,
+          "sha256": "762a0e2ea50b2124f3ac969ec2b6ed595fd4146b72f5630dc53401bfe383a56e"
+        },
+        {
+          "file": "page_0032.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1600",
+          "fetched_at": "2026-10-23T10:59:21+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 99652,
+          "body_bytes": 671770,
+          "sha256": "af8cd2771806c28fbe7773f0ee33a128eca8d4b30f9e907175c244b0cf596ab7"
+        },
+        {
+          "file": "page_0033.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1650",
+          "fetched_at": "2026-10-23T10:59:43+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 57885,
+          "body_bytes": 374355,
+          "sha256": "3c09d150d868e49021a1113af2919ba3d5bcd370282195c3ddf1c204feefe053"
+        },
+        {
+          "file": "page_0034.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1700",
+          "fetched_at": "2026-10-23T10:59:50+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 57778,
+          "body_bytes": 399137,
+          "sha256": "7967d2c1cf92f1b1769ac79449b3138c4b4fb8a4af2c33c2a67b9fd5878d64d2"
+        },
+        {
+          "file": "page_0035.json",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev&resultsPerPage=50&startIndex=1750",
+          "fetched_at": "2026-10-23T10:59:57+00:00",
+          "status": 200,
+          "content_encoding": "gzip",
+          "wire_bytes": 13497,
+          "body_bytes": 75130,
+          "sha256": "929ae5e737d3215c4b7ade150bf8c6e42e8e9f7ed23d7e41ecdc40d0f0f568b6"
+        }
+      ]
+    }
+  ]
+}

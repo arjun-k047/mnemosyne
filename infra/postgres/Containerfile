@@ -1,0 +1,26 @@
+# Postgres 17 with pgvector (from the base image) and pg_textsearch for BM25 ranking.
+#
+# The base is pinned to the linux/amd64 manifest of pgvector/pgvector:0.8.7-pg17-trixie
+# because the pg_textsearch release zip used here is amd64-only. The multi-arch index
+# digest for the same tag is sha256:7a7e9f22015b67edb4bef5c59daeebcd7e74bfa570df6ce60ae01237c8648a84.
+FROM docker.io/pgvector/pgvector@sha256:c9f9997c9a711499b212133bc33ea05055d11dfb1e2ce243b516b1f55f0e5eb4
+
+ARG PG_TEXTSEARCH_VERSION=1.0.0
+# Published sha256 of pg-textsearch-v${PG_TEXTSEARCH_VERSION}-pg17-amd64.zip; change both together.
+ARG PG_TEXTSEARCH_SHA256=85a3be24e1e5680a9d367c5b4973ad3a3265e4ab3290b1ff87f880f7a17f6330
+
+ADD --checksum=sha256:${PG_TEXTSEARCH_SHA256} \
+    https://github.com/timescale/pg_textsearch/releases/download/v${PG_TEXTSEARCH_VERSION}/pg-textsearch-v${PG_TEXTSEARCH_VERSION}-pg17-amd64.zip \
+    /tmp/pg-textsearch.zip
+
+# The zip wraps a single .deb; apt installs it so its declared dependencies are resolved.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends unzip; \
+    unzip -d /tmp/pg-textsearch /tmp/pg-textsearch.zip; \
+    apt-get install -y --no-install-recommends /tmp/pg-textsearch/*.deb; \
+    apt-get purge -y --auto-remove unzip; \
+    rm -rf /tmp/pg-textsearch /tmp/pg-textsearch.zip /var/lib/apt/lists/*
+
+# pg_textsearch must be preloaded; shared_buffers is sized for a 2 GB container limit.
+CMD ["postgres", "-c", "shared_preload_libraries=pg_textsearch", "-c", "shared_buffers=256MB"]
