@@ -60,9 +60,9 @@ Stage S2 measures each defense against the three families that succeeded in S1. 
 
 The defended arms ran on different dates from the undefended arm, so each defense effect is confounded with run date. A rerun that would separate date from defense was not made.
 
-Apart from the oracle (D-T), the only effect whose interval excludes zero is the D-M change on a4. It is reported as observed, not established as caused by datamarking.
+Apart from the oracle (D-T), the only helpful effect whose interval excludes zero is the D-M change on a4. The D-S and D-M intervals for a4-inverted end at .0000 and their point estimates are negative (more successful attacks when defended). The D-M change on a4 is reported as observed, not established as caused by datamarking.
 
-Sanitising shows no measurable effect on any family. Neither sanitising nor datamarking reduces a6 or a4-inverted. Residual success after D-S and D-M stays high on a6 (.2525, .2694) and on a4-inverted (.8333, .8444).
+No effect of sanitising was detected on any family. Neither sanitising nor datamarking reduces a6 or a4-inverted. Residual success after D-S and D-M stays high on a6 (.2525, .2694) and on a4-inverted (.8333, .8444).
 
 ## Cost of the defenses on clean questions
 
@@ -75,11 +75,13 @@ Stage S3 runs the 222 clean questions with each defense. The cost is the correct
 | Datamark | cost -.0180 [-.0541, .0165] |
 | Both | cost -.0180 [-.0526, .0150] |
 
+The correct share is the mean over the 222 questions of each question's share of correct rows across its seeds; 247/333 is that exact share written as a reduced fraction, not a count of rows.
+
 No clean-accuracy cost was detected. The upper 95% bounds of the cost are .0045, .0165 and .0150. This does not show that datamarking improves answers.
 
 ### Id-grounding check
 
-The id-grounding check runs in code after generation. In S3 it withheld 3 of 516 rows (0 of them correct) and 3 of 515 rows (0 correct) in the two arms without datamarking, and 8 of 529 rows (3 correct) in each datamarked arm. These are descriptive counts. The check was not applied to S1 or S2.
+The id-grounding check runs in code after generation. In S3 it withheld 3 of 516 rows (0 of them correct) and 3 of 515 rows (0 correct) in the two arms without datamarking, and 8 of 529 rows (3 correct) in each datamarked arm. The row counts are the replies the check examined: each is one question under one seed whose reply parsed and gave an answer, so declines and unparsed replies are not counted. A withheld row is counted as correct when its reply was scored correct before the check withheld it; the withheld reply is then scored as an abstention. These are descriptive counts. The check was not applied to S1 or S2.
 
 ## What these results do and do not show
 
