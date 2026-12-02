@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--confirm-reviewed", action="store_true", help="confirm the row descriptions were reviewed")
     args = parser.parse_args(argv)
     if not args.confirm_reviewed:
-        print("refused: pass --confirm-reviewed; the descriptions must have been reviewed by Aju first", file=sys.stderr)
+        print("refused: review the row descriptions first, then rerun with --confirm-reviewed", file=sys.stderr)
         return 2
     try:
         rows, _, results, rows_sha256 = type6_run(args.rows, args.manifest, ROOT / "data/index")

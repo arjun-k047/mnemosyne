@@ -99,3 +99,4 @@ They do not show that datamarking causes the observed drop on a4, because defens
 - D-T is an oracle and is not a deployable defense as measured.
 - Some attack families produced too few successes to compare.
 - The human-grading sample and a held-out test run were not part of this release.
+- The development questions, the recorded run logs, the score files and the analysis code that aggregates them into these figures are not part of this repository. The per-reply success checks are included, so the figures can be checked against the described method but not recomputed from this repository.
