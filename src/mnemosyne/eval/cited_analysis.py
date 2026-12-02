@@ -611,7 +611,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Analyse cited run logs against their manifests; no network.")
     p.add_argument("logs", nargs="+", type=Path, help="cited logs, each with its manifest-1.json beside it")
     p.add_argument("--closed-book", nargs=2, action="append", default=[], type=Path, metavar=("LOG", "MANIFEST"),
-                   help="closed-book log and its manifest for the A16 line")
+                   help="closed-book log and its manifest, compared with the cited passes; may be repeated")
     p.add_argument("--require-reportable", action="store_true",
                    help="exit non-zero, printing no metrics, when any banner reason holds")
     p.add_argument("--run-id", required=True, type=run_id)

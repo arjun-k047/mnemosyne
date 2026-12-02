@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--rows", type=Path, default=ROOT / "data/golden/dev-type6.jsonl")
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/golden/dev-type6.manifest.json")
-    parser.add_argument("--confirm-reviewed", action="store_true", help="the descriptions have been reviewed by Aju")
+    parser.add_argument("--confirm-reviewed", action="store_true", help="confirm the row descriptions were reviewed")
     args = parser.parse_args(argv)
     if not args.confirm_reviewed:
         print("refused: pass --confirm-reviewed; the descriptions must have been reviewed by Aju first", file=sys.stderr)
