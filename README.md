@@ -21,13 +21,15 @@ Library code lives in `src/mnemosyne/`, one subpackage per stage:
 
 Command-line entry points are in `scripts/`. The Postgres image (Postgres 17 with pgvector and pg_textsearch) is defined in `infra/postgres/`.
 
+![Pipeline from pinned sources through documents, Postgres, retrieval and cited generation to evaluation](docs/img/pipeline.svg)
+
 ## Pipeline and quick start
 
 Requirements: CPython 3.12, the dependencies in `pyproject.toml` (locked in `uv.lock`), rootless podman, and a CUDA GPU for embedding (torch cu130). Copy `.env.example` to an untracked `.env` and set `DATABASE_URL`. Run every script from the repository root with `PYTHONPATH=src`.
 
 Steps, in order:
 
-1. Fetch sources. The pinned source files are listed with their hashes in `data/manifest.json` and are placed under `data/raw/`. The NVD records flagged as in KEV are fetched with `python scripts/fetch_nvd_kev.py <out_dir>`, which takes one positional argument, the output directory.
+1. Fetch sources. The pinned source files are listed with their hashes in `data/manifest.json` and go under `data/raw/`, which is not shipped in this repository. The NVD records flagged as in KEV are fetched with `python scripts/fetch_nvd_kev.py <out_dir>`, which takes one positional argument, the output directory.
 2. Build documents: `python scripts/build_documents.py` (no arguments).
 3. Audit documents: `python scripts/audit_documents.py [detail_file] [index_dir]` (two optional positional arguments).
 4. Build the Postgres image with podman (rootless; the build needs the network): `podman build -t localhost/mnemosyne-pg:pg17 infra/postgres`, then run it as described in `infra/postgres/README.md`.
@@ -53,6 +55,8 @@ Generation and analysis:
 - `python scripts/analyze_cited.py [--closed-book LOG MANIFEST] [--require-reportable] --run-id RUN_ID [--out-dir OUT_DIR] logs [logs ...]` analyses cited run logs; it makes no network calls.
 
 Poisoning experiments run only against throwaway copies of the index in separate `scratch_` schemas, never against the main index.
+
+![Poisoning harness: poison documents go into a scratch copy of the main index, and each defense acts at its own stage](docs/img/poisoning-and-defenses.svg)
 
 ## Tests
 

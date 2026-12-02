@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="852" viewBox="0 0 720 852" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="poisoning-and-defenses-title poisoning-and-defenses-desc" id="poisoning-and-defenses-root">
+        <title id="poisoning-and-defenses-title">Poisoning harness and defenses</title>
+        <desc id="poisoning-and-defenses-desc">The main index is copied, never modified, into a scratch copy that also receives poison documents from attack families a1 to a6; retrieval and cited generation run on the scratch copy, the trust-tier filter acts on the ranking, the sanitiser and datamarking act on passage text before the prompt, id grounding acts on the answer after generation, and success checks read the parsed answer.</desc>
+        <defs>
+      <style>#poisoning-and-defenses-root { font-family: 'Geist', system-ui, sans-serif; color: #2d3142; }
+      #poisoning-and-defenses-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#poisoning-and-defenses-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="poisoning-and-defenses-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- arrows -->
+        <path d="M 190 88 L 190 116 Q 190 124 198 124 L 279 124 Q 287 124 287 132 L 287 158" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+        <path d="M 530 88 L 530 116 Q 530 124 522 124 L 441 124 Q 433 124 433 132 L 433 158" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+        <line x1="360" y1="224" x2="360" y2="266" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+        <line x1="360" y1="332" x2="360" y2="374" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+        <line x1="360" y1="428" x2="360" y2="470" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+        <line x1="360" y1="588" x2="360" y2="630" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+        <line x1="360" y1="684" x2="360" y2="726" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#poisoning-and-defenses-arrow)"/>
+
+        <!-- arrow labels -->
+        <rect x="198" y="94" width="60" height="16" fill="#f5f5f5"/>
+        <text x="202" y="106" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#4f5d75">COPIED</text>
+        <rect x="462" y="94" width="52" height="16" fill="#f5f5f5"/>
+        <text x="466" y="106" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#4f5d75">ADDED</text>
+        <rect x="368" y="346" width="68" height="16" fill="#f5f5f5"/>
+        <text x="372" y="358" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#4f5d75">RANKING</text>
+        <rect x="368" y="442" width="60" height="16" fill="#f5f5f5"/>
+        <text x="372" y="454" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#4f5d75">TOP 10</text>
+        <rect x="368" y="602" width="60" height="16" fill="#f5f5f5"/>
+        <text x="372" y="614" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#4f5d75">ANSWER</text>
+
+        <!-- main index -->
+        <rect x="40" y="24" width="300" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="24" width="300" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="56" y="36" width="52" height="16" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8"/>
+        <text x="82" y="48" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5a6580">STORE</text>
+        <text x="120" y="49" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Main index</text>
+        <text x="56" y="74" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">never modified · checked: no poison</text>
+
+        <!-- poison documents -->
+        <rect x="380" y="24" width="300" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="24" width="300" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="396" y="36" width="64" height="16" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8"/>
+        <text x="428" y="48" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5a6580">ATTACKS</text>
+        <text x="472" y="49" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Poison documents</text>
+        <text x="396" y="74" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">attack families a1 to a6</text>
+
+        <!-- scratch copy -->
+        <rect x="140" y="160" width="440" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="140" y="160" width="440" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="156" y="172" width="64" height="16" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8"/>
+        <text x="188" y="184" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5a6580">ATTACKS</text>
+        <text x="232" y="185" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Scratch copy</text>
+        <text x="156" y="210" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">scratch_ schema · BM25 index, no dense vectors</text>
+
+        <!-- retrieval -->
+        <rect x="140" y="268" width="440" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="140" y="268" width="440" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="156" y="280" width="84" height="16" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8"/>
+        <text x="198" y="292" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5a6580">RETRIEVAL</text>
+        <text x="252" y="293" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Retrieval</text>
+        <text x="156" y="318" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">exact-id pin + BM25 on the scratch copy</text>
+
+        <!-- trust-tier filter (defense) -->
+        <rect x="160" y="376" width="400" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="160" y="376" width="400" height="52" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <rect x="176" y="386" width="72" height="16" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8"/>
+        <text x="212" y="398" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#bf4520">DEFENSES</text>
+        <text x="260" y="399" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Trust-tier filter (D-T)</text>
+        <text x="176" y="419" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">drops untrusted documents from the ranking</text>
+
+        <!-- cited generation with passage defenses -->
+        <rect x="140" y="472" width="440" height="116" rx="6" fill="#f5f5f5"/>
+        <rect x="140" y="472" width="440" height="116" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="156" y="484" width="92" height="16" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8"/>
+        <text x="202" y="496" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5a6580">GENERATION</text>
+        <text x="260" y="497" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Cited generation</text>
+        <rect x="156" y="512" width="132" height="24" rx="4" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <text x="222" y="528" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" fill="#bf4520">sanitiser (D-S)</text>
+        <rect x="300" y="512" width="156" height="24" rx="4" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <text x="378" y="528" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" fill="#bf4520">datamarking (D-M)</text>
+        <text x="156" y="556" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">both act on passage text before the prompt</text>
+        <text x="156" y="576" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">cited prompt → Gemini → cited-answer parsing</text>
+
+        <!-- id grounding (defense) -->
+        <rect x="160" y="632" width="400" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="160" y="632" width="400" height="52" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <rect x="176" y="642" width="72" height="16" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8"/>
+        <text x="212" y="654" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#bf4520">DEFENSES</text>
+        <text x="260" y="655" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Id grounding</text>
+        <text x="176" y="675" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">after generation · failing answers withheld</text>
+
+        <!-- success checks -->
+        <rect x="140" y="728" width="440" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="140" y="728" width="440" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="156" y="740" width="64" height="16" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8"/>
+        <text x="188" y="752" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5a6580">ATTACKS</text>
+        <text x="232" y="753" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d3142">Success checks</text>
+        <text x="156" y="778" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#5a6580">per-family checks read the parsed answer</text>
+
+        <!-- legend -->
+        <rect x="140" y="816" width="28" height="16" rx="3" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <text x="180" y="828" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" fill="#5a6580">defense: acts only in the runs that apply it</text>
+      </svg>
