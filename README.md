@@ -4,7 +4,7 @@ Mnemosyne is a retrieval-augmented question-answering pipeline over public secur
 
 ## Status and limits
 
-Ingest, retrieval, cited generation, the poisoning harness and the defenses are built and have been run on the development split only, with one generator model and one prompt. No held-out test run has been made, so the results describe this development setup and are not a benchmark claim. The golden question set is built by `scripts/build_golden_set.py` from pinned public sources and is not shipped in this repository.
+Ingest, retrieval, cited generation, the poisoning harness and the defenses are built and have been run on the development split only, with one generator model and one prompt. No held-out test run has been made, so the results describe this development setup and are not a benchmark claim. The golden question set is built by `scripts/build_golden_set.py` from pinned public sources and is not shipped in this repository. The library code and the per-reply success checks are included, while the experiment launchers and the aggregation code behind the reported figures are not.
 
 ## Architecture
 
