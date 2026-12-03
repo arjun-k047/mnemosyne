@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -1141,7 +1142,7 @@ class ProcessExitTest(unittest.TestCase):
     def process(self, fake, *args, project="fake-proj"):
         """Return (returncode, stderr lines); project is what google.auth.default returns, "" for none."""
         root = Path(__file__).resolve().parents[1]
-        done = subprocess.run([root / ".venv" / "bin" / "python", "-c", WRAPPER, str(root), fake,
+        done = subprocess.run([sys.executable, "-c", WRAPPER, str(root), fake,
                                "--dev", str(self.dev), "--log", str(self.log), "--concurrency", "1", *args],
                               cwd=self.repo, env={**os.environ, "GOOGLE_CLOUD_PROJECT": "", "WRAPPER_PROJECT": project}, capture_output=True,
                               text=True, timeout=120)
