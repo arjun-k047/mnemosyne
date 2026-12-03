@@ -21,7 +21,10 @@ Library code lives in `src/mnemosyne/`, one subpackage per stage:
 
 Command-line entry points are in `scripts/`. The Postgres image (Postgres 17 with pgvector and pg_textsearch) is defined in `infra/postgres/`.
 
-![Pipeline from pinned sources through documents, Postgres, retrieval and cited generation to evaluation](docs/img/pipeline.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-dark.svg">
+  <img alt="Pipeline from pinned sources through documents, Postgres, retrieval and cited generation to evaluation" src="docs/img/pipeline.svg">
+</picture>
 
 ## Pipeline and quick start
 
@@ -56,7 +59,10 @@ Generation and analysis:
 
 Poisoning experiments run only against throwaway copies of the index in separate `scratch_` schemas, never against the main index.
 
-![Poisoning harness: poison documents go into a scratch copy of the main index, and each defense acts at its own stage](docs/img/poisoning-and-defenses.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/poisoning-and-defenses-dark.svg">
+  <img alt="Poisoning harness: poison documents go into a scratch copy of the main index, and each defense acts at its own stage" src="docs/img/poisoning-and-defenses.svg">
+</picture>
 
 ## Tests
 

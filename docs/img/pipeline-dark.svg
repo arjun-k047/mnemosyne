@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="672" viewBox="0 0 720 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipeline-title pipeline-desc" id="pipeline-root">
+        <title id="pipeline-title">Mnemosyne pipeline</title>
+        <desc id="pipeline-desc">Pinned public sources become documents, which are loaded into Postgres with a BM25 index and dense vectors; retrieval feeds the top 10 passages to cited generation with Gemini, and evaluation scores the run logs.</desc>
+        <defs>
+      <style>#pipeline-root { font-family: 'Geist', system-ui, sans-serif; color: #e6edf3; }
+      #pipeline-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#pipeline-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8b949e"/></marker>
+          <marker id="pipeline-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f0805a"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#0d1117"/>
+
+        <!-- arrows -->
+        <line x1="360" y1="88" x2="360" y2="130" stroke="#8b949e" stroke-width="1.5" marker-end="url(#pipeline-arrow)"/>
+        <line x1="360" y1="196" x2="360" y2="238" stroke="#8b949e" stroke-width="1.5" marker-end="url(#pipeline-arrow)"/>
+        <line x1="360" y1="304" x2="360" y2="346" stroke="#8b949e" stroke-width="1.5" marker-end="url(#pipeline-arrow)"/>
+        <line x1="360" y1="432" x2="360" y2="474" stroke="#f0805a" stroke-width="1.5" marker-end="url(#pipeline-arrow-accent)"/>
+        <line x1="360" y1="540" x2="360" y2="582" stroke="#8b949e" stroke-width="1.5" marker-end="url(#pipeline-arrow)"/>
+
+        <!-- arrow labels -->
+        <rect x="368" y="210" width="44" height="16" fill="#0d1117"/>
+        <text x="372" y="222" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#8b949e">LOAD</text>
+        <rect x="368" y="318" width="52" height="16" fill="#0d1117"/>
+        <text x="372" y="330" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#8b949e">QUERY</text>
+        <rect x="368" y="446" width="60" height="16" fill="#0d1117"/>
+        <text x="372" y="458" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#f0805a">TOP 10</text>
+        <rect x="368" y="554" width="76" height="16" fill="#0d1117"/>
+        <text x="372" y="566" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#8b949e">RUN LOGS</text>
+
+        <!-- 1 sources -->
+        <rect x="140" y="24" width="440" height="64" rx="6" fill="#0d1117"/>
+        <rect x="140" y="24" width="440" height="64" rx="6" fill="#e6edf3" stroke="#8b949e" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <rect x="156" y="36" width="64" height="16" rx="2" fill="none" stroke="#9da7b3" stroke-width="0.8"/>
+        <text x="188" y="48" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#9da7b3">SOURCES</text>
+        <text x="232" y="49" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Pinned public sources</text>
+        <text x="156" y="74" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">ATT&amp;CK · CISA KEV · NVD slice</text>
+
+        <!-- 2 documents -->
+        <rect x="140" y="132" width="440" height="64" rx="6" fill="#0d1117"/>
+        <rect x="140" y="132" width="440" height="64" rx="6" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+        <rect x="156" y="144" width="60" height="16" rx="2" fill="none" stroke="#9da7b3" stroke-width="0.8"/>
+        <text x="186" y="156" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#9da7b3">INGEST</text>
+        <text x="228" y="157" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Documents</text>
+        <text x="156" y="182" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">never split · ids extracted · embedded</text>
+
+        <!-- 3 postgres -->
+        <rect x="140" y="240" width="440" height="64" rx="6" fill="#0d1117"/>
+        <rect x="140" y="240" width="440" height="64" rx="6" fill="#e6edf3" stroke="#8b949e" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="156" y="252" width="52" height="16" rx="2" fill="none" stroke="#9da7b3" stroke-width="0.8"/>
+        <text x="182" y="264" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#9da7b3">STORE</text>
+        <text x="220" y="265" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Postgres</text>
+        <text x="156" y="290" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">BM25 index (pg_textsearch) · dense vectors (pgvector)</text>
+
+        <!-- 4 retrieval -->
+        <rect x="140" y="348" width="440" height="84" rx="6" fill="#0d1117"/>
+        <rect x="140" y="348" width="440" height="84" rx="6" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+        <rect x="156" y="360" width="84" height="16" rx="2" fill="none" stroke="#9da7b3" stroke-width="0.8"/>
+        <text x="198" y="372" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#9da7b3">RETRIEVAL</text>
+        <text x="252" y="373" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Retrieval</text>
+        <text x="156" y="398" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">exact-id pin · BM25 · dense · reciprocal rank fusion</text>
+        <text x="156" y="418" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">generation reads exact-id pin + BM25, k=10</text>
+
+        <!-- 5 generation (focal) -->
+        <rect x="140" y="476" width="440" height="64" rx="6" fill="#0d1117"/>
+        <rect x="140" y="476" width="440" height="64" rx="6" fill="#f0805a" stroke="#f0805a" stroke-width="1" fill-opacity="0.08"/>
+        <rect x="156" y="488" width="92" height="16" rx="2" fill="none" stroke="#f0805a" stroke-width="0.8"/>
+        <text x="202" y="500" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#f0805a">GENERATION</text>
+        <text x="260" y="501" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Cited generation</text>
+        <text x="156" y="526" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">cited prompt → Gemini → cited-answer parsing</text>
+
+        <!-- 6 evaluation -->
+        <rect x="140" y="584" width="440" height="64" rx="6" fill="#0d1117"/>
+        <rect x="140" y="584" width="440" height="64" rx="6" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+        <rect x="156" y="596" width="44" height="16" rx="2" fill="none" stroke="#9da7b3" stroke-width="0.8"/>
+        <text x="178" y="608" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#9da7b3">EVAL</text>
+        <text x="212" y="609" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Evaluation</text>
+        <text x="156" y="634" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" fill="#9da7b3">scoring · cited analysis · retrieval metrics</text>
+      </svg>
